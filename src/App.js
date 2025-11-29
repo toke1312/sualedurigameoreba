@@ -1,37 +1,40 @@
-import React, { useState } from "react";
+import { useState, useEffect } from "react";
+import Header from "./components/Header";
+import SearchBar from "./components/SearchBar";
+import WordResult from "./components/WordResult";
+import "./App.css";
+import { useForm } from "react-hook-form";
 
 function App() {
-  const [name, setName] = useState("");
-  const [surname, setSurname] = useState("");
-  const [show, setShow] = useState(true);
+  const [word, setWord] = useState("");
+  const [data, setData] = useState(null);
+
+  useEffect(() => {
+    if (word === "") return;
+
+    async function fetchWord() {
+      try {
+        const res = await fetch(
+          `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`
+        );
+        const json = await res.json();
+
+        setData(json[0]);
+      } catch (err) {
+        console.log("Error:", err);
+      }
+    }
+
+    fetchWord();
+  }, [word]);
 
   return (
-    <div>
-      <h2>შეიყვანე სახელი და გვარი</h2>
+    <div className="container">
+      <Header />
+      <SearchBar setWord={setWord} />
 
-      <input
-        type="text"
-        placeholder="სახელი"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
-
-      <input
-        type="text"
-        placeholder="გვარი"
-        value={surname}
-        onChange={(e) => setSurname(e.target.value)}
-      />
-
-      <br /><br />
-
-      <button onClick={() => setShow(!show)}>
-        {show ? "დამალე" : "აჩვენე"}
-      </button>
-
-      <br /><br />
-
-      {show && <h3>სრული სახელი: {name} {surname}</h3>}
+      {}
+      {data && <WordResult data={data} />}
     </div>
   );
 }

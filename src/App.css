@@ -1,38 +1,98 @@
-.App {
-  text-align: center;
+body {
+  background: #fafafa;
+  font-family: sans-serif;
+  margin: 0;
+  padding: 0;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.container {
+  max-width: 750px;
+  margin: auto;
+  padding: 20px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.header {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+}
+
+.actions {
+  display: flex;
+  gap: 20px;
+  font-size: 20px;
+}
+
+
+
+.search-box {
+  display: flex;
+  margin-top: 20px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 18px;
+}
+
+.search-box button {
+  margin-left: 10px;
+  padding: 15px 18px;
+  border-radius: 10px;
+  border: none;
+  background: black;
   color: white;
+  font-size: 18px;
+  cursor: pointer;
 }
 
-.App-link {
-  color: #61dafb;
+
+.word-container {
+  margin-top: 40px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.title-block {
+    display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.title-block h1 {
+  font-size: 45px;
+  margin: 0;
+}
+
+.phonetic {
+  color: #8a2be2;
+}
+
+.audio-btn {
+  background: #eae0ff;
+  border: none;
+  font-size: 22px;
+  padding: 15px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.meaning-box {
+  margin-top: 20px;
+}
+
+.meaning-box h3 {
+  text-transform: lowercase;
+}
+
+.meaning-box ul {
+  margin-left: 20px;
+}
+
+.source {
+  display: block;
+  margin-top: 25px;
+  text-decoration: none;
+  color: gray;
 }
