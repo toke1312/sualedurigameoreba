@@ -1,9 +1,49 @@
+
 body {
-  background: #fafafa;
-  font-family: sans-serif;
   margin: 0;
   padding: 0;
+  font-family: sans-serif;
+  background: transparent;
 }
+
+
+body.light {
+  background-color: white;
+  color: black;
+}
+
+body.dark {
+  background-color: #111;
+  color: white;
+}
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+}
+
+
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+
+.dark-page .container,
+.dark-page h1,
+.dark-page h2,
+.dark-page h3,
+.dark-page p,
+.dark-page li,
+.dark-page a {
+  color: white !important;
+}
+
 
 .container {
   max-width: 750px;
@@ -24,7 +64,6 @@ body {
 }
 
 
-
 .search-box {
   display: flex;
   margin-top: 20px;
@@ -36,6 +75,14 @@ body {
   border-radius: 10px;
   border: 1px solid #ddd;
   font-size: 18px;
+  background: #fff;
+  color: black;
+}
+
+.dark-page .search-box input {
+  background: #262626;
+  border: 1px solid #444;
+  color: white;
 }
 
 .search-box button {
@@ -50,12 +97,18 @@ body {
 }
 
 
+.dark-page .search-box button {
+  background: #333;
+  color: white;
+}
+
+
 .word-container {
   margin-top: 40px;
 }
 
 .title-block {
-    display: flex;
+  display: flex;
   align-items: center;
   gap: 20px;
 }
@@ -78,6 +131,12 @@ body {
   cursor: pointer;
 }
 
+
+.dark-page .audio-btn {
+  background: #2e2540;
+  color: white;
+}
+
 .meaning-box {
   margin-top: 20px;
 }
@@ -95,4 +154,20 @@ body {
   margin-top: 25px;
   text-decoration: none;
   color: gray;
+}
+
+
+.dark-page .source {
+  color: #bbb;
+}
+body.sans {
+  font-family: "Poppins", sans-serif;
+}
+
+body.serif {
+  font-family: "Georgia", serif;
+}
+
+body.mono {
+  font-family: "Courier New", monospace;
 }

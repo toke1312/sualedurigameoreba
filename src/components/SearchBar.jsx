@@ -19,6 +19,7 @@ function SearchBar({ setWord }) {
       />
       <button type="submit">🔍</button>
     </form>
+    
   );
 }
 

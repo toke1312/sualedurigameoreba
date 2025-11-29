@@ -1,41 +1,74 @@
 import { useState, useEffect } from "react";
-import Header from "./components/Header";
+import Header from "./components/Header1";
 import SearchBar from "./components/SearchBar";
 import WordResult from "./components/WordResult";
 import "./App.css";
-import { useForm } from "react-hook-form";
+import { useSelector } from "react-redux";
 
 function App() {
   const [word, setWord] = useState("");
   const [data, setData] = useState(null);
+  const [error, setError] = useState("");
+  const darkMode = useSelector((state) => state.theme.darkMode);
+  const font = useSelector((state) => state.theme.font);
+  
 
   useEffect(() => {
-    if (word === "") return;
+    document.body.className = font;
+  }, [font])
+
+
+  useEffect(() => {
+    document.body.className = darkMode ? "dark" : "light";
+  }, [darkMode]);
+
+  useEffect(() => {
+  if (!word) {
+    setError("Please enter a word.");
+    setData(null);
+    return;
+  }
 
     async function fetchWord() {
-      try {
-        const res = await fetch(
-          `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`
-        );
-        const json = await res.json();
+    try {
+      const res = await fetch(
+        `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`
+      );
 
-        setData(json[0]);
-      } catch (err) {
-        console.log("Error:", err);
+      if (!res.ok) {
+        setError("Word not found.");
+        setData(null);
+        return;
       }
-    }
 
-    fetchWord();
-  }, [word]);
+      const json = await res.json();
+
+      if (!Array.isArray(json)) {
+        setError("Word not found.");
+        setData(null);
+        return;
+      }
+
+      setError("");          
+      setData(json[0]);    
+
+    } catch (err) {
+      console.log("Error:", err);
+      setError("Something went wrong. Try again.");
+    }
+  }
+
+  fetchWord();
+}, [word]);
 
   return (
     <div className="container">
       <Header />
       <SearchBar setWord={setWord} />
-
-      {}
       {data && <WordResult data={data} />}
+      
     </div>
+    
   );
 }
 

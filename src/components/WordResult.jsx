@@ -1,4 +1,8 @@
 function WordResult({ data, audioUrl }) {
+  <button onClick={() => new Audio(audioUrl).play()}>
+  🔊
+</button>
+
   return (
     <div className="word-container">
       <div className="title-block">
