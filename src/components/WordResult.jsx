@@ -1,14 +1,28 @@
-function WordResult({ data, audioUrl }) {
-  <button onClick={() => new Audio(audioUrl).play()}>
-  🔊
-</button>
+function WordResult({ data }) {
+
+  // ვპოულობთ აუდიო URL-ს phonetics-დან
+  const audioUrl = data.phonetics?.find(p => p.audio)?.audio;
+
+  const playAudio = () => {
+    if (!audioUrl) {
+      alert("ამ სიტყვას აუდიო არ აქვს 😢");
+      return;
+    }
+
+    const audio = new Audio(audioUrl);
+    audio.play();
+  };
 
   return (
     <div className="word-container">
       <div className="title-block">
         <h1>{data.word}</h1>
         <p className="phonetic">{data.phonetic}</p>
-        <button className="audio-btn" >▶</button>
+
+        {/* ▶ აუდიო ღილაკი */}
+        <button className="audio-btn" onClick={playAudio}>
+          ▶
+        </button>
       </div>
 
       {data.meanings?.map((m, index) => (
@@ -18,14 +32,11 @@ function WordResult({ data, audioUrl }) {
 
           <ul>
             {m.definitions.map((d, i) => (
-              
               <li key={i}>{d.definition}</li>
             ))}
           </ul>
         </div>
       ))}
-
-      
     </div>
   );
 }

@@ -11,64 +11,69 @@ function App() {
   const [error, setError] = useState("");
   const darkMode = useSelector((state) => state.theme.darkMode);
   const font = useSelector((state) => state.theme.font);
-  
 
   useEffect(() => {
     document.body.className = font;
-  }, [font])
-
+  }, [font]);
 
   useEffect(() => {
     document.body.className = darkMode ? "dark" : "light";
   }, [darkMode]);
 
+
+
   useEffect(() => {
-  if (!word) {
-    setError("Please enter a word.");
-    setData(null);
-    return;
-  }
+    if (!word) {
+      setError("Please enter a word.");
+      setData(null);
+      return;
+    }
 
     async function fetchWord() {
-    try {
-      const res = await fetch(
-        `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`
-      );
+      try {
+        const res = await fetch(
+          `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`
+        );
 
-      if (!res.ok) {
-        setError("Word not found.");
+        if (!res.ok) {
+          setError("❌ Word not found.");
+          setData(null);
+          return;
+        }
+
+        const json = await res.json();
+
+        if (!Array.isArray(json)) {
+          setError("❌ Word not found.");
+          setData(null);
+          return;
+        }
+
+        setError("");
+        setData(json[0]);
+
+      } catch (err) {
+        console.log("Error:", err);
+        setError("⚠ Something went wrong. Try again.");
         setData(null);
-        return;
       }
-
-      const json = await res.json();
-
-      if (!Array.isArray(json)) {
-        setError("Word not found.");
-        setData(null);
-        return;
-      }
-
-      setError("");          
-      setData(json[0]);    
-
-    } catch (err) {
-      console.log("Error:", err);
-      setError("Something went wrong. Try again.");
     }
-  }
 
-  fetchWord();
-}, [word]);
+    fetchWord();
+  }, [word]);
+
 
   return (
     <div className="container">
       <Header />
       <SearchBar setWord={setWord} />
-      {data && <WordResult data={data} />}
-      
+
+      {}
+      {error && <p style={{ color: "red", marginTop: "20px" }}>{error}</p>}
+
+      {}
+      {!error && data && <WordResult data={data} />}
     </div>
-    
   );
 }
 
