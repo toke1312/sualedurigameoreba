@@ -1,6 +1,6 @@
 function WordResult({ data }) {
 
-  // ვპოულობთ აუდიო URL-ს phonetics-დან
+  
   const audioUrl = data.phonetics?.find(p => p.audio)?.audio;
 
   const playAudio = () => {
@@ -19,7 +19,7 @@ function WordResult({ data }) {
         <h1>{data.word}</h1>
         <p className="phonetic">{data.phonetic}</p>
 
-        {/* ▶ აუდიო ღილაკი */}
+        {}
         <button className="audio-btn" onClick={playAudio}>
           ▶
         </button>

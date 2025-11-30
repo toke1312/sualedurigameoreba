@@ -2,7 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   darkMode: JSON.parse(localStorage.getItem("darkMode")) || false,
-  font: localStorage.getItem("font") || "sans", // default font
+  font: localStorage.getItem("font") || "sans", 
 };
 
 const themeSlice = createSlice({
