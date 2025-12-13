@@ -68,11 +68,14 @@ function App() {
       <Header />
       <SearchBar setWord={setWord} />
 
-      {}
+{data && (
+        <WordResult data={data} />
+
+)}
+
+      
       {error && <p style={{ color: "red", marginTop: "20px" }}>{error}</p>}
 
-      {}
-      {!error && data && <WordResult data={data} />}
     </div>
   );
 }

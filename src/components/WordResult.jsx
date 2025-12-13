@@ -1,11 +1,11 @@
 function WordResult({ data }) {
 
   
-  const audioUrl = data.phonetics?.find(p => p.audio)?.audio;
+  const audioUrl = data?.phonetics?.find(p => p.audio)?.audio;
 
   const playAudio = () => {
     if (!audioUrl) {
-      alert("ამ სიტყვას აუდიო არ აქვს 😢");
+      alert("ამ სიტყვას აუდიო არ აქვს 😒");
       return;
     }
 

@@ -4,6 +4,7 @@ function SearchBar({ setWord }) {
   const [input, setInput] = useState("");
 
   function handleSubmit(e) {
+    console.log('clicked')
     e.preventDefault();
     if (input.trim() !== "") {
       setWord(input);

@@ -15,7 +15,7 @@ const themeSlice = createSlice({
     },
     setFont: (state, action) => {
       state.font = action.payload;
-      localStorage.setItem("font", action.payload);
+      localStorage.setItem("font",JSON.stringify(action.payload));
     },
   },
 });
